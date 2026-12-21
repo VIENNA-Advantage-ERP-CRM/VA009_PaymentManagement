@@ -34,26 +34,32 @@ namespace ViennaAdvantage //  Please replace namespace with prefix of your modul
             /* ==>  Here include all css files in style bundle......see example below....  */
             ScriptBundle script = new ScriptBundle("~/Areas/VA009/Scripts/VA009Js");
 
-            style.Include("~/Areas/VA009/Contents/VA009_PaymentFrm.css");
-            style.Include("~/Areas/VA009/Contents/VA009_ReceivableAssesment.css");
-            style.Include("~/Areas/VA009/Contents/VA009_MaterialReturnAnalysis.css");
+            //style.Include("~/Areas/VA009/Contents/VA009_PaymentFrm.css");
+            //style.Include("~/Areas/VA009/Contents/VA009_ReceivableAssesment.css");
+            //style.Include("~/Areas/VA009/Contents/VA009_MaterialReturnAnalysis.css");
 
-            style.Include("~/Areas/VA009/Contents/VA009_rtl.css");
+            //style.Include("~/Areas/VA009/Contents/VA009_rtl.css");
 
 
-            script.Include("~/Areas/VA009/Scripts/apps/forms/PaymentForm.js",
-                "~/Areas/VA009/Scripts/model/callouts.js",
-            "~/Areas/VA009/Scripts/apps/forms/DownloadXML.js",
-            "~/Areas/VA009/Scripts/apps/forms/DownloadDATFile.js",
-             "~/Areas/VA009/Scripts/apps/TabPanel/VA009_ReceivableAssesment.js",
-             "~/Areas/VA009/Scripts/apps/TabPanel/VA009_MaterialReturnAnalysis.js",
-             "~/Areas/VA009/Scripts/apps/TabPanel/VA009_DispatchAnalysis.js",
-             "~/Areas/VA009/Scripts/apps/TabPanel/VA009_VendorAnalysis.js",
-             "~/Areas/VA009/Scripts/apps/TabPanel/SaleInsightWidget.js",
-             "~/Areas/VA009/Scripts/apps/TabPanel/VA009_CustomerInvoices.js");
+            //script.Include("~/Areas/VA009/Scripts/apps/forms/PaymentForm.js",
+            //    "~/Areas/VA009/Scripts/model/callouts.js",
+            //"~/Areas/VA009/Scripts/apps/forms/DownloadXML.js",
+            //"~/Areas/VA009/Scripts/apps/forms/DownloadDATFile.js",
+            // "~/Areas/VA009/Scripts/apps/TabPanel/VA009_ReceivableAssesment.js",
+            // "~/Areas/VA009/Scripts/apps/TabPanel/VA009_MaterialReturnAnalysis.js",
+            // "~/Areas/VA009/Scripts/apps/TabPanel/VA009_DispatchAnalysis.js",
+            // "~/Areas/VA009/Scripts/apps/TabPanel/VA009_VendorAnalysis.js",
+            // "~/Areas/VA009/Scripts/apps/TabPanel/SaleInsightWidget.js",
+            // "~/Areas/VA009/Scripts/apps/TabPanel/VA009_CustomerInvoices.js");
 
-            //script.Include("~/Areas/VA009/Scripts/VA009.all.min.js");
-            //style.Include("~/Areas/VA009/Contents/VA009.all.min.css");
+            // bundles are built by webpack (npm run build, runs before each build): sources are listed in
+            // Scripts/src/VA009js.js and Contents/src/VA009css.css
+            script.Include("~/Areas/VA009/Scripts/dist/VA009.all.min.js");
+            style.Include("~/Areas/VA009/Contents/VA009.all.min.css");
+
+            // already minified by webpack, do not minify again
+            script.Transforms.Clear();
+            script.Transforms.Add(new NoTransform());
 
 
 
@@ -81,6 +87,14 @@ namespace ViennaAdvantage //  Please replace namespace with prefix of your modul
 
             VAdvantage.ModuleBundles.RegisterScriptBundle(script, "VA009", 10);
             VAdvantage.ModuleBundles.RegisterStyleBundle(style, "VA009", 10);
+        }
+    }
+
+    public sealed class NoTransform : IBundleTransform
+    {
+        public void Process(BundleContext context, BundleResponse response)
+        {
+            // Do nothing: keep content as-is (no minify, no parse)
         }
     }
 }
